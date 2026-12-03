@@ -12,6 +12,33 @@ const FLAVOURS = [
   'Dark Choco Crunch with Hazelnut','brownie blast','pistachio'
 ];
 
+// Flavours that make sense for each type of bake (by category).
+// To give one product its own list, add a `flavours: [...]` field to that product.
+const FLAVOUR_SETS = {
+  cookies:      ['Chocolate Chip', 'Double Chocolate', 'Oreo Crème', 'Biscoff', 'Red Velvet', 'Coconut Crunch', 'Dark Choco Crunch with Hazelnut'],
+  brownies:     ['Classic Chocolate', 'Brownie Blast', 'Walnut', 'Dark Choco Crunch with Hazelnut', 'Oreo Crème', 'Biscoff'],
+  macarons:     ['Salted Caramel', 'Pistachio', 'Vanilla', 'Strawberry', 'Chocolate', 'Coffee Delight', 'Blueberry'],
+  cakes:        ['Chocolate', 'Vanilla', 'Strawberry', 'Blueberry', 'Pistachio', 'Coffee Delight', 'Biscoff Cheesecake', 'Dark Black Forest', 'Classic Black Forest (Vanilla / Red)', 'Dark Choco Crunch with Hazelnut'],
+  'Bento cake': ['Biscoff Cheesecake', 'Dark Chocolate', 'Strawberry', 'Vanilla', 'Blueberry', 'Oreo Crème', 'Coffee Delight', 'Dark Black Forest', 'Classic Black Forest (Vanilla / Red)'],
+  treats:       ['Chocolate', 'Strawberry', 'Raspberry', 'Blueberry', 'Vanilla', 'Oreo Crème', 'Biscoff']
+};
+// Overrides for specific products (by id)
+// An empty list [] means the product has NO flavour dropdown.
+const FLAVOUR_BY_ID = {
+  'brownies':         ['Classic Chocolate', 'Walnut'],
+  'macarons':         ['Salted Caramel', 'Pistachio', 'Chocolate'],
+  'cookies-assorted': ['Chocolate Chip', 'Oreo Crème', 'Red Velvet', 'Biscoff', 'Coconut Crunch'],
+  'cookies-platter':  ['Chocolate Chip', 'Oreo Crème', 'Red Velvet', 'Biscoff', 'Coconut Crunch'],
+  'cookies-jar':      [],
+  'cake-choco':       [],
+  'cake-stack':       [],
+  'tarts':            ['Strawberry', 'Raspberry', 'Blueberry'],
+  'tarts-2':          ['Strawberry', 'Raspberry', 'Blueberry'],
+  'donuts':  ['Chocolate Glaze', 'Strawberry', 'Vanilla Glaze', 'Oreo Crème', 'Biscoff'],
+  'muffins': ['Chocolate Chip', 'Double Chocolate', 'Blueberry', 'Vanilla']
+};
+const flavoursFor = p => p.flavours || (p.id in FLAVOUR_BY_ID ? FLAVOUR_BY_ID[p.id] : (FLAVOUR_SETS[p.cat] || FLAVOURS));
+
 // Size options
 const BOX_SIZES = [
   { label: 'Box of 4', mult: 0 },
@@ -94,11 +121,12 @@ function cardHTML(p) {
         </select>
       </label>
 
+      ${flavoursFor(p).length ? `
       <label class="field">Flavour
         <select class="sel-flavour">
-          ${FLAVOURS.map(f => `<option>${f}</option>`).join('')}
+          ${flavoursFor(p).map(f => `<option>${f}</option>`).join('')}
         </select>
-      </label>
+      </label>` : ''}
 
       <label class="custom-row">
         <input type="checkbox" class="chk-custom" />
@@ -108,7 +136,6 @@ function cardHTML(p) {
 
       <div class="card-foot">
         <div class="price"><span class="price-val"></span><small> /${unitLabel(p)}</small></div>
-        <button class="add-btn">Add to Cart</button>
       </div>
     </div>
   </article>`;
@@ -129,7 +156,6 @@ function bindCards(root) {
       $('.custom-note', card).classList.toggle('show', e.target.checked);
       updateCardPrice(card);
     });
-    $('.add-btn', card).addEventListener('click', () => addToCart(card));
   });
 }
 
@@ -174,17 +200,7 @@ $$('.mood-card').forEach(btn =>
 );
 
 /* ---------------- search ---------------- */
-$('#searchForm').addEventListener('submit', e => {
-  e.preventDefault();
-  searchTerm = $('#searchInput').value;
-  activeCat = 'all';
-  $$('#filters .chip').forEach(c => c.classList.toggle('active', c.dataset.cat === 'all'));
-  renderProducts();
-  $('#shop').scrollIntoView({ behavior: 'smooth' });
-});
-$('#searchInput').addEventListener('input', e => {
-  if (!e.target.value) { searchTerm = ''; renderProducts(); }
-});
+// (search box removed from the header)
 
 /* ---------------- cart ---------------- */
 let cart = JSON.parse(localStorage.getItem('cakeCart') || '[]');
@@ -195,7 +211,8 @@ function saveCart() { localStorage.setItem('cakeCart', JSON.stringify(cart)); }
 function addToCart(card) {
   const p = PRODUCTS.find(x => x.id === card.dataset.id);
   const sizeIdx = +$('.sel-size', card).value;
-  const flavour = $('.sel-flavour', card).value;
+  const flavourEl = $('.sel-flavour', card);
+  const flavour = flavourEl ? flavourEl.value : '';
   const custom = $('.chk-custom', card).checked;
   const note = custom ? $('.custom-note', card).value.trim() : '';
   const unit = p.prices[sizeIdx] + (custom ? CUSTOMISATION_FEE : 0);
@@ -221,7 +238,8 @@ function totals() {
 
 function renderCart() {
   const box = $('#cartItems');
-  $('#cartCount').textContent = cart.reduce((s, i) => s + i.qty, 0);
+  const cc = $('#cartCount');
+  if (cc) cc.textContent = cart.reduce((s, i) => s + i.qty, 0);
 
   if (!cart.length) {
     box.innerHTML = '<p class="empty-cart">Your cart is empty.<br/>Add something sweet </p>';
@@ -231,7 +249,7 @@ function renderCart() {
         <img src="${i.img}" alt="" onerror="this.style.visibility='hidden'" />
         <div class="info">
           <strong>${i.name}</strong>
-          ${i.size} · ${i.flavour}
+          ${i.size}${i.flavour ? ' · ' + i.flavour : ''}
           ${i.custom ? `<br/><em>Customised (+${rupee(CUSTOMISATION_FEE)})${i.note ? ': ' + escapeHTML(i.note) : ''}</em>` : ''}
           <div class="qty">
             <button data-act="dec" data-n="${n}">−</button>
@@ -305,7 +323,8 @@ $('#checkoutBtn').addEventListener('click', () => {
 
 function openCart()  { $('#cartDrawer').classList.add('open'); $('#overlay').classList.add('show'); }
 function closeCart() { $('#cartDrawer').classList.remove('open'); $('#overlay').classList.remove('show'); }
-$('#cartBtn').addEventListener('click', openCart);
+const cartBtn = $('#cartBtn');
+if (cartBtn) cartBtn.addEventListener('click', openCart);
 $('#closeCart').addEventListener('click', closeCart);
 $('#overlay').addEventListener('click', closeCart);
 
@@ -326,25 +345,20 @@ $('#overlay').addEventListener('click', closeCart);
   setInterval(() => show(cur + 1), 2000);
 })();
 
-/* ---------------- auth modal ---------------- */
-const authModal = $('#authModal');
-$('#loginBtn').addEventListener('click', () => authModal.hidden = false);
-$('#closeAuth').addEventListener('click', () => authModal.hidden = true);
-authModal.addEventListener('click', e => { if (e.target === authModal) authModal.hidden = true; });
-$$('.tab').forEach(t => t.addEventListener('click', () => {
-  $$('.tab').forEach(x => x.classList.toggle('active', x === t));
-  $('#loginForm').hidden = t.dataset.tab !== 'login';
-  $('#signupForm').hidden = t.dataset.tab !== 'signup';
-}));
-$('#loginForm').addEventListener('submit', e => { e.preventDefault(); authModal.hidden = true; toast('Logged in (demo)'); });
-$('#signupForm').addEventListener('submit', e => { e.preventDefault(); authModal.hidden = true; toast('Account created (demo)'); });
-
 /* ---------------- query form ---------------- */
 $('#queryFab').addEventListener('click', () => {
   const open = $('#queryForm').classList.toggle('open');
   $('#queryFab').setAttribute('aria-expanded', open);
 });
 $('#queryClose').addEventListener('click', () => $('#queryForm').classList.remove('open'));
+
+// The CONTACT link in the header opens the same questions form
+$('#navContact').addEventListener('click', e => {
+  e.preventDefault();
+  $('#queryForm').classList.add('open');
+  $('#queryFab').setAttribute('aria-expanded', true);
+  $('#qName').focus();
+});
 
 $('#queryForm').addEventListener('submit', e => {
   e.preventDefault();
