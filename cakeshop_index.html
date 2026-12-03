@@ -6,7 +6,7 @@
   <title>Cakewalk – Fresh Baked Cookies, Brownies &amp; Cakes</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Dancing+Script:wght@500;600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Caveat:wght@500;600&family=Nunito:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -20,19 +20,10 @@
       <a href="#bestsellers">BESTSELLERS</a>
       <a href="#shop">OUR BAKES</a>
       <a href="#sale">OFFERS</a>
-      <a href="#reviews">REVIEWS</a>
-      <a href="#contact">CONTACT</a>
+      <a href="#contact" id="navContact">CONTACT</a>
     </nav>
 
     <div class="header-actions">
-      <form class="search-box" id="searchForm" role="search">
-        <input type="search" id="searchInput" placeholder="Search here" aria-label="Search products" />
-        <button type="submit" aria-label="Search">🔍</button>
-      </form>
-      <button class="btn-ghost" id="loginBtn">Login / Sign up</button>
-      <button class="cart-btn" id="cartBtn" aria-label="Open cart">
-        <span class="cart-count" id="cartCount">0 </span>
-      </button>
       <button class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
     </div>
   </header>
@@ -97,13 +88,12 @@
       <div class="sale-cards">
         <div class="sale-card">
           <strong>10% OFF</strong>
-          <span>On all orders</span>
+        
           <code>BLACK10</code>
         </div>
         <div class="sale-card hot">
           <strong>15% OFF</strong>
-          <span>On online orders (pay online)</span>
-          <code>BLACK15</code>
+          <code>CHOCOK15</code>
         </div>
       </div>
     </div>
@@ -131,19 +121,6 @@
     <p class="no-results" id="noResults" hidden>No bakes found. Try another search.</p>
   </section>
 
-  <!-- ============ REVIEWS ============ -->
-  <section class="section reviews" id="reviews">
-    <div class="section-title">
-      <p class="eyebrow">SWEET WORDS</p>
-      <h2>From Our Customers</h2>
-    </div>
-    <div class="review-row">
-      <div class="review">“The cake was beyond my expectations! Absolutely delicious and beautifully presented.” <span>— Aditya S. ★★★★★</span></div>
-      <div class="review">“Every bite felt like a celebration. The best cookies I've ever had!” <span>— Riya M. ★★★★★</span></div>
-      <div class="review">“Incredible taste, stunning design and super fresh. Highly recommend!” <span>— Karan P. ★★★★★</span></div>
-    </div>
-  </section>
-
   <!-- ============ CTA ============ -->
   <section class="cta">
     <p class="eyebrow light">IT'S MORE THAN A CAKE</p>
@@ -159,22 +136,24 @@
     </div>
     <div class="footer-help">
       <h3>Need help?</h3>
-      <p>Tap the <strong>Ask a Query</strong> button on the right side of the screen and we'll get back to you.</p>
+      <p>Questions about an order, flavours or a custom design? Tap the <strong>Questions? Ask here</strong> button in the bottom-right corner and we'll reply soon.</p>
     </div>
   </footer>
   <p class="copyright">© 2026 Cakewalk. All rights reserved.</p>
 
-  <!-- ============ FLOATING QUERY WIDGET (always visible) ============ -->
-  <button class="query-fab" id="queryFab" aria-expanded="false" aria-controls="queryPanel">💬 Ask a Query</button>
+  <!-- ============ FLOATING QUERY BUTTON (bottom-right corner) ============ -->
+  <button class="query-fab" id="queryFab" aria-expanded="false" aria-controls="queryForm">Questions? Ask here</button>
   <form class="query-panel" id="queryForm">
     <div class="qp-head">
-      <h3>Have a question?</h3>
+      <h3>How can we help?</h3>
       <button type="button" id="queryClose" aria-label="Close">✕</button>
     </div>
+    <p class="qp-sub">Send us your question and we'll get back to you shortly.</p>
     <input type="text" id="qName" placeholder="Your name" required />
-    <input type="tel" id="qPhone" placeholder="Phone or email" required />
-    <textarea id="qMsg" rows="4" placeholder="Type your query here…" required></textarea>
-    <button type="submit" class="btn-dark full">Send Query</button>
+    <input type="tel" id="qPhone" placeholder="Phone number" required />
+    <input type="email" id="qEmail" placeholder="Email address" required />
+    <textarea id="qMsg" rows="4" placeholder="Tell us what you'd like to know…" required></textarea>
+    <button type="submit" class="btn-dark full">Send Message</button>
     <p class="form-msg" id="queryMsg"></p>
   </form>
 
@@ -201,31 +180,6 @@
       <button class="btn-dark full" id="checkoutBtn">Checkout</button>
     </div>
   </aside>
-
-  <!-- ============ LOGIN MODAL ============ -->
-  <div class="modal" id="authModal" hidden>
-    <div class="modal-box">
-      <button class="modal-close" id="closeAuth" aria-label="Close">✕</button>
-      <div class="tabs">
-        <button class="tab active" data-tab="login">Login</button>
-        <button class="tab" data-tab="signup">Sign up</button>
-      </div>
-
-      <form id="loginForm" class="auth-form">
-        <input type="email" placeholder="Email" required />
-        <input type="password" placeholder="Password" required />
-        <button class="btn-dark full" type="submit">Login</button>
-      </form>
-
-      <form id="signupForm" class="auth-form" hidden>
-        <input type="text" placeholder="Full name" required />
-        <input type="email" placeholder="Email" required />
-        <input type="tel" placeholder="Phone" required />
-        <input type="password" placeholder="Create password" required minlength="6" />
-        <button class="btn-dark full" type="submit">Create account</button>
-      </form>
-    </div>
-  </div>
 
   <div class="toast" id="toast"></div>
 
