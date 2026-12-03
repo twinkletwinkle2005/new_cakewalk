@@ -1,12 +1,12 @@
 :root {
-  --cream: #f6ebe4;
-  --cream-2: #efdfd5;
-  --blush: #e9cfc6;
+  --cream: #ffffff;
+  --cream-2: #e1b2d2;
+  --blush: #e3919a;
   --choc: #2b1511;
   --choc-2: #3d1f19;
-  --gold: #b98a52;
+  --gold: #c19894;
   --rose: #c9786f;
-  --text: #3a2520;
+  --text: #282525;
   --radius: 6px;
   --shadow: 0 2px 0 rgba(43, 21, 17, .12);
 }

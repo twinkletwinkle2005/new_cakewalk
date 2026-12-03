@@ -199,8 +199,6 @@ $$('.mood-card').forEach(btn =>
   })
 );
 
-/* ---------------- search ---------------- */
-// (search box removed from the header)
 
 /* ---------------- cart ---------------- */
 let cart = JSON.parse(localStorage.getItem('cakeCart') || '[]');
