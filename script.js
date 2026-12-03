@@ -9,7 +9,7 @@ const FLAVOURS = [
   'Strawberry', 'Vanilla', 'Chocolate', 'Blueberry', 'Oreo Crème',
   'Biscoff Cheesecake', 'Coffee Delight', 'Coconut Crunch',
   'Dark Black Forest', 'Classic Black Forest (Vanilla / Red)',
-  'Dark Choco Crunch with Hazelnut'
+  'Dark Choco Crunch with Hazelnut','brownie blast','pistachio'
 ];
 
 // Size options
@@ -19,26 +19,39 @@ const BOX_SIZES = [
   { label: 'Box of 10', mult: 2 }
 ];
 const CAKE_SIZES = [
-  { label: '0.5 lb', mult: 0 },
-  { label: '1 lb', mult: 1 }
+  { label: '0.5 lb/226 g', mult: 0 },
+  { label: '1 lb /453 g', mult: 1 }
 ];
+const BENTO_SIZES = [
+  { label: 'Bento (0.33 lb/150 g)', mult: 0 }
+];
+
+const sizesFor = p => {
+  if (p.type === 'cake') return CAKE_SIZES;
+  if (p.type === 'bento') return BENTO_SIZES;
+  return BOX_SIZES;
+  };
+  const unitLabel = p => (p.type === 'box' ? 'box' : 'cake');
+
 
 // prices: array matching the size list (box: 4 / 6 / 10, cake: 0.5 lb / 1 lb)
 const PRODUCTS = [
-  { id: 'cookies-classic', name: 'Signature Cookies',   cat: 'cookies',    type: 'box',  prices: [399, 549, 849], img: 'images/cookies-box-creme.jpg',  desc: 'Soft-centred, chunky chocolate cookies baked fresh.', best: true },
-  { id: 'cookies-assorted', name: 'Cherry Cravings Box', cat: 'cookies',   type: 'box',  prices: [429, 579, 899], img: 'images/assorted-box.jpg',       desc: 'Cookies, brownies & bundt bites in one gift box.' },
-  { id: 'cookies-stuffed', name: 'Stuffed Cookies',     cat: 'cookies',    type: 'box',  prices: [449, 629, 979], img: 'images/stuffed-cookies.jpg',    desc: 'Oreo, Biscoff, Nutella & peanut butter centres.', best: true },
-  { id: 'cookies-jar',     name: 'Almond Choco Cookies', cat: 'cookies',   type: 'box',  prices: [419, 589, 899], img: 'images/cookies-jar.jpg',        desc: 'Crunchy almonds, dark chocolate, dusted sugar.' },
-  { id: 'cookies-platter', name: 'Cookie Platter',      cat: 'cookies',    type: 'box',  prices: [459, 639, 999], img: 'images/cookie-assortment.jpg',  desc: 'A mixed assortment for sharing.' },
-  { id: 'brownies',        name: 'Fudgy Choco Brownies', cat: 'brownies',  type: 'box',  prices: [349, 479, 729], img: 'images/brownies.jpg',           desc: 'Dense, glossy ganache-topped brownies.', best: true },
-  { id: 'macarons',        name: 'Choco Caramel Macarons', cat: 'macarons', type: 'box', prices: [449, 649, 999], img: 'images/macarons.jpg',           desc: 'Delicate shells with silky caramel & chocolate fillings.', best: true },
-  { id: 'shortbread',      name: 'Pistachio Shortbread', cat: 'shortbread', type: 'box', prices: [329, 459, 699], img: 'images/shortbread.jpg',         desc: 'Buttery shortbread dipped in dark chocolate & pistachio.' },
-  { id: 'cake-choco',      name: 'Chocolate Strawberry Cake', cat: 'cakes', type: 'cake', prices: [499, 899],      img: 'images/choco-cake.jpg',         desc: 'Moist cocoa sponge, ganache & fresh strawberries.', best: true },
-  { id: 'cake-stack',      name: 'Strawberry Cream Cake', cat: 'cakes',    type: 'cake', prices: [459, 849],      img: 'images/strawberry-stack.jpg',   desc: 'Fluffy layers, whipped cream & fresh berries.' },
-  { id: 'tarts',           name: 'Chocolate Berry Tarts', cat: 'treats',   type: 'box',  prices: [379, 529, 819], img: 'images/tart-1.jpg',             desc: 'Crisp tart shell, silky ganache, fresh berries.' },
-  { id: 'tarts-2',         name: 'Ganache Berry Tartlets', cat: 'treats',  type: 'box',  prices: [389, 539, 829], img: 'images/tart-2.jpg',             desc: 'Golden shell, dark ganache, powdered sugar.' },
-  { id: 'donuts',          name: 'Luxe Dough Donuts',   cat: 'treats',     type: 'box',  prices: [399, 569, 879], img: 'images/donuts.jpg',             desc: 'Chocolate-glazed donuts with strawberries & drizzles.' },
-  { id: 'muffins',         name: 'Choco Chip Muffins',  cat: 'treats',     type: 'box',  prices: [299, 419, 649], img: 'images/muffins.jpg',            desc: 'Bakery-style muffins loaded with chocolate chips.' }
+  { id: 'cookies-classic', name: 'Signature Cookies',   cat: 'cookies',    type: 'box',  prices: [399, 549, 849], img: 'image/box_cokie.jpg',  desc: 'Soft-centred, chunky chocolate cookies baked fresh.', best: true },
+  { id: 'cookies-assorted', name: 'Love Cravings Box', cat: 'cookies',   type: 'box',  prices: [429, 579, 899], img: 'image/6box.jpg',       desc: 'Cookies, brownies &  macarons in one gift box.' },
+  { id: 'cookies-stuffed', name: 'Stuffed Cookies',     cat: 'cookies',    type: 'box',  prices: [449, 629, 979], img: 'image/cookies_indulged.jpeg',    desc: 'Oreo, Biscoff, Nutella & pistachio centres.', best: true },
+  { id: 'cookies-jar',     name: 'Almond Choco Cookies', cat: 'cookies',   type: 'box',  prices: [419, 589, 899], img: 'image/almond.jpg',        desc: 'Crunchy almonds, dark chocolate chip .' },
+  { id: 'cookies-platter', name: 'Cookie Platter',      cat: 'cookies',    type: 'box',  prices: [459, 639, 999], img: 'image/box_cook.jpeg',  desc: 'A mixed assortment for sharing.' },
+  { id: 'brownies',        name: 'Fudgy Choco Brownies', cat: 'brownies',  type: 'box',  prices: [349, 479, 729], img: 'image/brownie.jpeg',           desc: 'Dense, glossy ganache-topped brownies.', best: true },
+  { id: 'macarons',        name: 'Salted Caramel Macarons', cat: 'macarons', type: 'box', prices: [449, 649, 999], img: 'image/salted.jpg',           desc: 'Delicate shells with silky caramel & chocolate fillings.', best: true },
+  { id: 'cake',            name: 'Pistachio cake',          cat: 'cakes',     type: 'box', prices: [329, 459, 699], img: 'image/pista.jpg',         desc: 'Buttery shortbread dipped in dark chocolate & pistachio.' },
+  { id: 'cake-choco',      name: 'Chocolate Strawberry Cake', cat: 'cakes',    type: 'cake', prices: [499, 899],      img: 'image/cakes.jpeg',         desc: 'Moist cocoa sponge, ganache & fresh strawberries.',  },
+  { id: 'cake-stack',      name: 'Strawberry Cream Cake',       cat: 'cakes',    type: 'cake', prices: [459, 849],      img: 'image/creamcake.jpg',   desc: 'Fluffy layers, whipped cream & fresh berries.' },
+  { id: 'tarts',           name: 'Chocolate strawberry Tarts',        cat: 'treats',   type: 'box',  prices: [379, 529, 819], img: 'image/strawberry.jpg',             desc: 'Crisp tart shell, ganache, fresh berries.' },
+  { id: 'tarts-2',         name: 'Ganache Raspberry Tarts',           cat: 'treats',   type: 'box',  prices: [389, 539, 829], img: 'image/strawbeery_chco tart.jpg',             desc: 'Golden shell, dark ganache, powdered sugar.' },
+  { id: 'donuts',          name: 'Luxe Dough Donuts',              cat: 'treats',   type: 'box',  prices: [399, 569, 879], img: 'image/doughnut.jpg',             desc: 'Flavourfull doughnuts with strawberries & drizzles.' },
+  { id: 'muffins',         name: 'Choco Chip Muffins',             cat: 'treats',    type: 'box',  prices: [299, 419, 649], img: 'image/muffin.jpeg',            desc: 'Bakery-style muffins loaded with chocolate chips.',best: true },
+  { id: 'Bento-biscoff ',  name: 'Biscoff Bento Cake',             cat: 'Bento cake', type:'bento',prices: [299],          img: 'image/Biscoff33.jpg',        desc: 'cakes for small gathering or just for you.'},
+  { id: 'Bento-choco',     name: 'Dark Choco Bento Cake',          cat: 'Bento cake',  type:'bento', prices: [299],        img: 'image/bento.jpg',        desc: 'cakes for small gathering or just for you.',best: true } 
 ];
 
 const COUPONS = {
@@ -50,7 +63,7 @@ const COUPONS = {
 const $  = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const rupee = n => '₹' + n.toLocaleString('en-IN');
-const sizesFor = p => (p.type === 'cake' ? CAKE_SIZES : BOX_SIZES);
+
 
 function toast(msg) {
   const t = $('#toast');
@@ -63,8 +76,8 @@ function toast(msg) {
 /* ---------------- product cards ---------------- */
 function cardHTML(p) {
   const sizes = sizesFor(p);
-  const label = p.type === 'cake' ? 'Weight' : 'Quantity';
-  return `
+  const label = p.type === 'cake' ? 'Weight' : p.type === 'bento' ? 'Size' : 'Quantity';
+  return  `
   <article class="card" data-id="${p.id}">
     <div class="card-img">
       ${p.best ? '<span class="badge">BESTSELLER</span>' : ''}
@@ -94,7 +107,7 @@ function cardHTML(p) {
       <input type="text" class="custom-note" placeholder="Name on cake / message / special request" />
 
       <div class="card-foot">
-        <div class="price"><span class="price-val"></span><small> /item</small></div>
+        <div class="price"><span class="price-val"></span><small> /${unitLabel(p)}</small></div>
         <button class="add-btn">Add to Cart</button>
       </div>
     </div>
@@ -211,7 +224,7 @@ function renderCart() {
   $('#cartCount').textContent = cart.reduce((s, i) => s + i.qty, 0);
 
   if (!cart.length) {
-    box.innerHTML = '<p class="empty-cart">Your cart is empty.<br/>Add something sweet 🍪</p>';
+    box.innerHTML = '<p class="empty-cart">Your cart is empty.<br/>Add something sweet </p>';
   } else {
     box.innerHTML = cart.map((i, n) => `
       <div class="cart-line">
